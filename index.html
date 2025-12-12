@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VRD Load Center — Instant Connect</title>
+  <style>
+    :root{
+      --primary: #0aa6ff;            /* bright electric blue */
+      --accent: #16c79a;             /* vivid green (used sparingly) */
+      --bg: #ffffff;
+      --muted: #6b6b6b;
+      --charcoal: #222428;
+      --glass: rgba(255,255,255,0.6);
+      --card-shadow: 0 8px 24px rgba(14,20,26,0.08);
+      --radius: 14px;
+      --gap: 18px;
+      --max-width: 1100px;
+      --mobile-break: 820px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* Reset / base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, #f7fbff 0%, #ffffff 40%);
+      color:var(--charcoal);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+      font-size:16px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+      background:transparent;
+    }
+
+    /* Header */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:20px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:18px;
+      box-shadow: 0 6px 18px rgba(10,166,255,0.14);
+    }
+    .brand h1{font-size:18px;margin:0;line-height:1}
+    .nav{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .nav a{
+      color:var(--charcoal);
+      text-decoration:none;
+      font-weight:600;
+      padding:8px 10px;
+      border-radius:8px;
+      transition:all .18s ease;
+    }
+    .nav a:hover{background:rgba(10,166,255,0.06); transform:translateY(-2px)}
+    .cta{
+      background:linear-gradient(90deg,var(--primary), #0a9eff);
+      color:white;
+      border:none;
+      padding:10px 14px;
+      border-radius:12px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 8px 24px rgba(10,166,255,0.12);
+      transition:transform .14s ease, box-shadow .14s ease;
+    }
+    .cta.secondary{
+      background:transparent;
+      color:var(--primary);
+      border:2px solid rgba(10,166,255,0.12);
+      box-shadow:none;
+    }
+    .cta:active{transform:translateY(1px)}
+
+    /* Mobile nav toggle */
+    .mobile-toggle{
+      display:none;
+      background:transparent;
+      border:0;
+      cursor:pointer;
+      padding:6px;
+    }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:18px;
+      align-items:center;
+      background:linear-gradient(180deg, rgba(10,166,255,0.03), rgba(22,199,154,0.02));
+      border-radius:20px;
+      padding:22px;
+      box-shadow:var(--card-shadow);
+      margin-bottom:22px;
+    }
+    .hero-inner{
+      padding:6px;
+    }
+    .hero h2{
+      font-size:22px;
+      margin:0 0 10px 0;
+      color:var(--charcoal);
+      line-height:1.1;
+    }
+    .hero p{margin:0 0 16px 0;color:var(--muted)}
+    .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero .hero-phone{
+      margin-top:12px;
+      width:100%;
+      max-width:360px;
+      border-radius:18px;
+      overflow:hidden;
+      background:linear-gradient(180deg,#fff,#f6fdff);
+      box-shadow:0 18px 40px rgba(10,166,255,0.06);
+      border:1px solid rgba(8,8,8,0.03);
+      padding:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .phone-placeholder{
+      width:220px;height:420px;background:linear-gradient(180deg,#eaf7ff,#ffffff);
+      border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px;
+      box-shadow: inset 0 -10px 40px rgba(10,166,255,0.03);
+    }
+    .phone-screen{width:100%;height:100%;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="520"><rect fill="%23f9fbff" width="300" height="520"/><text x="50%" y="40%" fill="%2395a1ad" font-family="Arial" font-size="18" text-anchor="middle">Modern Phone UI</text></svg>') center/cover no-repeat;border-radius:12px;}
+
+    /* Features */
+    .features{
+      margin:20px 0;
+      display:grid;
+      gap:14px;
+      grid-template-columns:1fr;
+    }
+    .features h3{margin:0 0 6px 0;font-size:18px}
+    .cards{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+    }
+    .card{
+      background:white;
+      border-radius:14px;
+      padding:14px;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      box-shadow:var(--card-shadow);
+      transition: transform .14s ease, box-shadow .14s ease;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(10,166,255,0.08)}
+    .icon-wrap{
+      width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      flex-shrink:0;
+      box-shadow:0 6px 18px rgba(10,166,255,0.08);
+    }
+    .card h4{margin:0 0 6px 0;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Networks */
+    .networks{
+      margin:22px 0;
+      padding:14px;
+      border-radius:14px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:var(--card-shadow);
+      flex-wrap:wrap;
+    }
+    .networks .logos{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .net-logo{
+      width:84px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(180deg, #ffffff, #f3f7fb);
+      border:1px solid rgba(10,10,10,0.04);
+      box-shadow: 0 8px 22px rgba(10,166,255,0.04);
+      font-weight:700;color:var(--muted)
+    }
+    .networks p{margin:0;color:var(--muted);font-size:14px;flex:1 1 200px}
+
+    /* How it works */
+    .how{
+      margin:22px 0;
+      display:grid;
+      gap:12px;
+      padding:14px;
+      border-radius:14px;
+      background:white;
+      box-shadow:var(--card-shadow);
+    }
+    .steps{display:flex;flex-direction:column;gap:10px}
+    .step{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:10px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#fbfeff,#ffffff);
+      border:1px solid rgba(10,166,255,0.03);
+    }
+    .step-num{
+      min-width:44px;height:44px;border-radius:10px;background:rgba(10,166,255,0.08);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--primary);
+    }
+    .step p{margin:0;color:var(--muted)}
+
+    /* Footer */
+    footer{
+      margin-top:22px;
+      padding:18px;
+      border-radius:12px;
+      display:flex;
+      gap:18px;
+      justify-content:space-between;
+      align-items:flex-start;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      box-shadow:var(--card-shadow);
+      flex-wrap:wrap;
+    }
+    .footer-col{min-width:180px}
+    .socials{display:flex;gap:10px;align-items:center}
+    .socials a{
+      width:40px;height:40px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:rgba(34,36,40,0.04);text-decoration:none;color:var(--muted);
+    }
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Utilities */
+    .container{padding:12px}
+    .muted{color:var(--muted)}
+    .center{display:flex;align-items:center;justify-content:center}
+
+    /* Responsive layout */
+    @media(min-width:820px){
+      .hero{grid-template-columns: 1fr 420px}
+      .cards{grid-template-columns: repeat(2, 1fr)}
+      .features{grid-template-columns: 1fr 1fr}
+      .networks{flex-wrap:nowrap}
+      .steps{flex-direction:row}
+      header{margin-bottom:28px}
+      .mobile-toggle{display:none}
+    }
+    @media(max-width:819px){
+      body{padding:16px}
+      .nav{display:none}
+      .mobile-toggle{display:inline-flex}
+    }
+
+    /* Smooth anchor scroll */
+    html{scroll-behavior:smooth}
+  </style>
+</head>
+<body>
+
+ <script type="module">
+    import Chatbot from "https://cdn.jsdelivr.net/npm/flowise-embed/dist/web.js"
+    Chatbot.init({
+        chatflowid: "3625a269-923d-432f-8e8a-3872c3cf05a5",
+        apiHost: "https://cloud.flowiseai.com",
+    })
+</script>
+
+  <div class="wrap" role="main">
+    <!-- Header -->
+    <header>
+      <a class="brand" href="#home" aria-label="VRD Load Center Home">
+        <div class="logo" aria-hidden="true">VRD</div>
+        <div>
+          <h1>VRD Load Center</h1>
+          <div class="small muted">Instant Connect • Load Any Network</div>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Main Navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#networks">Networks</a>
+        <a href="#how">How it Works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="cta" onclick="document.querySelector('#rates').scrollIntoView({behavior:'smooth'})">Start Loading Now!</button>
+        <button class="mobile-toggle" aria-controls="mobileMenu" aria-expanded="false" onclick="toggleMobile(event)" title="Open menu">
+          <!-- hamburger -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile menu (appears only on small screens) -->
+    <div id="mobileMenu" style="display:none;margin-bottom:16px;">
+      <div style="background:linear-gradient(180deg,#fff,#fbfdff);padding:12px;border-radius:12px;box-shadow:0 12px 28px rgba(10,166,255,0.05);">
+        <a href="#home" style="display:block;padding:8px 4px;text-decoration:none;color:var(--charcoal);font-weight:700">Home</a>
+        <a href="#services" style="display:block;padding:8px 4px;text-decoration:none;color:var(--charcoal);font-weight:700">Services</a>
+        <a href="#networks" style="display:block;padding:8px 4px;text-decoration:none;color:var(--charcoal);font-weight:700">Networks</a>
+        <a href="#how" style="display:block;padding:8px 4px;text-decoration:none;color:var(--charcoal);font-weight:700">How it Works</a>
+        <a href="#contact" style="display:block;padding:8px 4px;text-decoration:none;color:var(--charcoal);font-weight:700">Contact</a>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section id="home" class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner container">
+        <h2 id="hero-heading">Your Connection, Instantly. Load Any Network, Anytime.</h2>
+        <p>Fast, reliable, and hassle-free loading for Globe, Smart, Sun, TNT, and more. Get connected in seconds.</p>
+
+        <div class="actions" style="margin-bottom:10px">
+          <button class="cta" id="rates" onclick="alert('Redirect to rates or open rates modal — integrate your rates page here')">Check Load Rates</button>
+          <button class="cta secondary" onclick="document.querySelector('#how').scrollIntoView({behavior:'smooth'})">How it Works</button>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap">
+          <div style="min-width:0">
+            <div style="font-weight:700;margin-bottom:6px">Need help right now?</div>
+            <div class="muted">Chat with our support — available 24/7</div>
+          </div>
+        </div>
+
+        <!-- quick features summary -->
+        <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+          <div style="background:white;padding:10px;border-radius:12px;box-shadow:var(--card-shadow);min-width:160px">
+            <div style="font-weight:700">Applied in <span style="color:var(--primary)">~5s</span></div>
+            <div class="small muted">Instant confirmations</div>
+          </div>
+          <div style="background:white;padding:10px;border-radius:12px;box-shadow:var(--card-shadow);min-width:160px">
+            <div style="font-weight:700">Secure</div>
+            <div class="small muted">Bank-grade encryption</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-phone container center" aria-hidden="true">
+        <div class="phone-placeholder">
+          <div class="phone-screen" role="img" aria-label="Phone UI placeholder"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features / Why Choose Us -->
+    <section id="services" class="features" aria-labelledby="features-heading">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <h3 id="features-heading">The VRD Difference: Reliable, Fast, Simple.</h3>
+        <p class="muted">Everything you need to top up — fast processing, broad coverage, and secure payments.</p>
+      </div>
+
+      <div class="cards" role="list" aria-label="Key benefits">
+        <article class="card" role="listitem">
+          <div class="icon-wrap" aria-hidden="true">
+            <!-- rocket icon -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c3.5 0 6.3 2 7 5-1.9.7-5.7 3.4-9 6.7S4.7 18.1 4 16.2C1.9 15.1 2 12 2 12 2 7.6 7.2 2 12 2z" fill="white"/></svg>
+          </div>
+          <div>
+            <h4>Lightning Fast</h4>
+            <p>Load credits applied in under 5 seconds, guaranteed.</p>
+          </div>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="icon-wrap" aria-hidden="true">
+            <!-- signal icon -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 18h3v-6H3v6zm5 0h3V8H8v10zm5 0h3V3h-3v15zm5 0h3v-9h-3v9z" fill="white"/></svg>
+          </div>
+          <div>
+            <h4>All Networks Covered</h4>
+            <p>The widest selection of networks and denominations across the country.</p>
+          </div>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="icon-wrap" aria-hidden="true">
+            <!-- lock icon -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2a5 5 0 00-5 5v3H6a2 2 0 00-2 2v7a2 2 0 002 2h12a2 2 0 002-2v-7a2 2 0 00-2-2h-1V7a5 5 0 00-5-5z" fill="white"/></svg>
+          </div>
+          <div>
+            <h4>Secure Transactions</h4>
+            <p>Your payment details are protected with bank-grade encryption.</p>
+          </div>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="icon-wrap" aria-hidden="true">
+            <!-- chat icon -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 6h-18v12h4v4l4-4h10z" fill="white"/></svg>
+          </div>
+          <div>
+            <h4>24/7 Support</h4>
+            <p>Our dedicated support team is here to help you around the clock.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Networks -->
+    <section id="networks" class="networks" aria-labelledby="networks-heading">
+      <div>
+        <h3 id="networks-heading">Powering Every Connection.</h3>
+        <p class="muted">From prepaid promos to postpaid top-ups, we support your entire network family.</p>
+      </div>
+
+      <div class="logos" aria-hidden="true" style="display:flex;gap:10px;align-items:center">
+        <div class="net-logo" title="Globe">GLOBE</div>
+        <div class="net-logo" title="Smart">SMART</div>
+        <div class="net-logo" title="Sun">SUN</div>
+        <div class="net-logo" title="TNT">TNT</div>
+        <div class="net-logo" title="DITO">DITO</div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="how" aria-labelledby="how-heading">
+      <h3 id="how-heading">Loading in 3 Simple Steps.</h3>
+      <p class="muted">Everything is designed to be quick and straightforward — so you get connected without hassle.</p>
+
+      <div class="steps" role="list" aria-label="Loading steps">
+        <div class="step" role="listitem">
+          <div class="step-num">1</div>
+          <div>
+            <strong>Select Your Network & Amount.</strong>
+            <p class="muted">Easy form selection — choose network, recipient number, and denomination.</p>
+          </div>
+        </div>
+
+        <div class="step" role="listitem">
+          <div class="step-num">2</div>
+          <div>
+            <strong>Securely Pay.</strong>
+            <p class="muted">Choose from multiple payment options — cards, e-wallets, and bank transfers.</p>
+          </div>
+        </div>
+
+        <div class="step" role="listitem">
+          <div class="step-num">3</div>
+          <div>
+            <strong>Confirm & Connect!</strong>
+            <p class="muted">Receive instant confirmation and load credit — ready to use immediately.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (simple placeholder) -->
+    <section id="faq" style="margin:18px 0;padding:14px;border-radius:12px;background:white;box-shadow:var(--card-shadow)">
+      <h3>FAQ</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+        <details>
+          <summary style="cursor:pointer;font-weight:700">Which networks do you support?</summary>
+          <div class="muted" style="margin-top:8px">We support Globe, Smart, Sun, TNT, DITO, and major MVNOs. If you can't find a network, contact support.</div>
+        </details>
+
+        <details>
+          <summary style="cursor:pointer;font-weight:700">How fast will my load arrive?</summary>
+          <div class="muted" style="margin-top:8px">Credits are normally applied within 5 seconds. Rare delays (network maintenance) may take longer; our status page lists any known issues.</div>
+        </details>
+
+        <details>
+          <summary style="cursor:pointer;font-weight:700">Is my payment secure?</summary>
+          <div class="muted" style="margin-top:8px">Yes — we use industry-standard encryption and never store raw payment details on our platform.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer id="contact" aria-labelledby="contact-heading">
+      <div class="footer-col">
+        <h4 id="contact-heading">Contact</h4>
+        <div class="muted">support@vrdloadcenter.ph</div>
+        <div class="muted" style="margin-top:6px">(+63) 912 345 6789</div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+          <a class="muted" href="#services" style="text-decoration:none;color:inherit">Services</a>
+          <a class="muted" href="#networks" style="text-decoration:none;color:inherit">Networks</a>
+          <a class="muted" href="#how" style="text-decoration:none;color:inherit">How it Works</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow us</h4>
+        <div class="socials" style="margin-top:8px">
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07C2 17.09 5.66 21.29 10.44 22v-7.03H7.9v-2.9h2.54V9.64c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.45h-1.25c-1.23 0-1.61.77-1.61 1.56v1.87h2.74l-.44 2.9h-2.3V22C18.34 21.29 22 17.09 22 12.07z" fill="#6b6b6b"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 5.92c-.64.29-1.32.49-2.03.58.73-.44 1.29-1.14 1.55-1.97-.69.41-1.45.71-2.26.88-.64-.68-1.55-1.11-2.56-1.11-1.94 0-3.5 1.7-3.03 3.57C8.05 8.1 5.03 6.45 3.1 4.08c-.71 1.23-.35 2.82.86 3.63-.57-.02-1.11-.18-1.58-.44v.04c0 1.97 1.33 3.61 3.08 3.99-.56.15-1.15.18-1.76.07.5 1.62 2 2.8 3.77 2.83-1.57 1.23-3.56 1.95-5.72 1.95-.37 0-.74-.02-1.1-.07 2 1.26 4.36 2 6.9 2 8.28 0 12.81-6.85 12.81-12.8v-.58c.9-.65 1.68-1.46 2.29-2.38-.83.37-1.73.62-2.66.73z" fill="#6b6b6b"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.1a4 4 0 100 8 4 4 0 000-8zM18 6.4a1.1 1.1 0 11-2.2 0 1.1 1.1 0 012.2 0z" fill="#6b6b6b"/></svg></a>
+        </div>
+      </div>
+
+      <div style="min-width:200px;align-self:end" class="small muted">
+        © <span id="year"></span> VRD Load Center — All rights reserved.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // small helper for mobile menu toggle
+    function toggleMobile(e){
+      const menu = document.getElementById('mobileMenu');
+      const btn = e.currentTarget;
+      if(menu.style.display === 'none' || menu.style.display === ''){
+        menu.style.display = 'block';
+        btn.setAttribute('aria-expanded','true');
+      } else {
+        menu.style.display = 'none';
+        btn.setAttribute('aria-expanded','false');
+      }
+    }
+
+    // accessibility: update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // close mobile menu when link clicked
+    document.querySelectorAll('#mobileMenu a').forEach(a => {
+      a.addEventListener('click', () => { document.getElementById('mobileMenu').style.display = 'none'; });
+    });
+
+    // sample small behavior: clicking phone placeholder can show demo
+    document.querySelectorAll('.phone-placeholder').forEach(el=>{
+      el.addEventListener('click', ()=> alert('Demo: integrate your live preview or app screen here.'));
+    });
+  </script>
+</body>
+</html>
